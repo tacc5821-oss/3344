@@ -1,0 +1,52 @@
+entrypoint = "main.py"
+modules = ["python-3.11"]
+
+[nix]
+channel = "stable-25_05"
+
+[unitTest]
+language = "python3"
+
+[gitHubImport]
+requiredFiles = [".replit", "replit.nix"]
+
+[deployment]
+run = ["python3", "main.py"]
+deploymentTarget = "cloudrun"
+
+[agent]
+expertMode = true
+
+[userenv]
+
+[userenv.shared]
+BOT_TOkEN = "8580873042:AAFoNHUlxE1J8ENHEoHQ2TMyzLx8zrh_eFw"
+OWNER_ID = "1735522859"
+API_ID = "19703932"
+API_HASH = "2fe31e84e0b537b505f528e62e114664"
+GROUP_ID = "-1002849045181"
+BOT_TOKEN = "8580873042:AAFoNHUlxE1J8ENHEoHQ2TMyzLx8zrh_eFw"
+STORAGE_CHAT_ID = "-1002849045181"
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Telegram Bot"
+
+[[workflows.workflow]]
+name = "Telegram Bot"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python bot.py"
+
+[workflows.workflow.metadata]
+outputType = "console"
